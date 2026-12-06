@@ -3,11 +3,31 @@ import javax.swing.SwingUtilities;
 public class Sugoroku {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            // Model、View、Controllerを生成する
+            // Viewを生成 (仮置き)
+            SugorokuView view = new SugorokuView();
 
-            // 必要なオブジェクト同士を接続する
+            // Controllerを生成
+            // Controller内部でModelも生成される
+            SugorokuController controller = new SugorokuController(view);
 
-            // ゲームを開始する
+            // ウィンドウ終了時の処理
+            view.setDefaultCloseOperation(
+                JFrame.DO_NOTHING_ON_CLOSE
+            );
+
+            view.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    controller.shutdown();
+                    view.dispose();
+                }
+            });
+
+            // 画面を初期状態にする
+            view.showSetup();
+
+            // Viewを表示
+            view.setVisible(true);
         });
     }
 }
