@@ -1,7 +1,5 @@
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Observable;
-import java.util.Observer;
 
 public class SugorokuController implements ActionListener, Observer {
     // ModelとView
@@ -24,16 +22,16 @@ public class SugorokuController implements ActionListener, Observer {
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
         switch (command) {
-            case "create":
+            case "START":
                 createGame();
                 break;
-            case "roll":
+            case "ROLL":
                 rollDice();
                 break;
-            case "restart":
+            case "RESET":
                 restartGame();
                 break;
-            case "setup":
+            case "MENU":
                 returnToSetup();
                 break;
         }
@@ -42,7 +40,7 @@ public class SugorokuController implements ActionListener, Observer {
     // Modelの状態変化を受け取る
     @Override
     public void update(Observable o, Object arg) {
-        view.updateView(model.getGameState());
+        view.display(model.getGameState());
     }
 
     // ゲームを開始する
@@ -63,5 +61,10 @@ public class SugorokuController implements ActionListener, Observer {
     // 設定画面に戻る
     private void returnToSetup() {
         // セットアップ画面への切り替え処理
+    }
+
+    // ソフトを終了する
+    public void shutdown() {
+        // 通信を実装することを見越した処理
     }
 }
