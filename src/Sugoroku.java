@@ -17,8 +17,7 @@ public class Sugoroku {
 
             // ウィンドウ終了時の処理
             frame.setDefaultCloseOperation(
-                JFrame.DO_NOTHING_ON_CLOSE
-            );
+                    JFrame.DO_NOTHING_ON_CLOSE);
 
             frame.addWindowListener(new WindowAdapter() {
                 @Override
