@@ -1,25 +1,30 @@
-import javax.swing.SwingUtilities;
+import javax.swing.*;
+import java.awt.event.*;
 
 public class Sugoroku {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            // Viewを生成 (仮置き)
+            // Viewを生成
             SugorokuView view = new SugorokuView();
 
             // Controllerを生成
             // Controller内部でModelも生成される
             SugorokuController controller = new SugorokuController(view);
 
+            // JFrameを生成
+            JFrame frame = new JFrame("おかねすごろく");
+            frame.setContentPane(view);
+
             // ウィンドウ終了時の処理
-            view.setDefaultCloseOperation(
+            frame.setDefaultCloseOperation(
                 JFrame.DO_NOTHING_ON_CLOSE
             );
 
-            view.addWindowListener(new WindowAdapter() {
+            frame.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosing(WindowEvent e) {
                     controller.shutdown();
-                    view.dispose();
+                    frame.dispose();
                 }
             });
 
@@ -27,7 +32,9 @@ public class Sugoroku {
             view.showSetup();
 
             // Viewを表示
-            view.setVisible(true);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
         });
     }
 }
