@@ -9,7 +9,13 @@ public class SugorokuController implements ActionListener, Observer {
     // コンストラクタ
     public SugorokuController(SugorokuView view) {
         this.view = view;
-        this.model = new SugorokuModel();
+
+        int playerCount = view.getPlayerCount();
+        int maxTurns = view.getTurns();
+        String[] playerNames = view.getPlayerNames();
+        
+        this.model = new SugorokuModel(playerCount, maxTurns, playerNames);
+        
         // Viewからの操作を受け取る
         this.view.setController(this);
         // Modelの状態変化を監視する
@@ -40,22 +46,22 @@ public class SugorokuController implements ActionListener, Observer {
     // Modelの状態変化を受け取る
     @Override
     public void update(Observable o, Object arg) {
-        view.display(model.getGameState());
+        view.display(model.getState());
     }
 
     // ゲームを開始する
     private void createGame() {
-        // ゲーム開始処理
+        model.startGame();
     }
 
     // サイコロを振る
     private void rollDice() {
-        // サイコロを振る処理
+        model.roll();
     }
 
     // ゲームを再開する
     private void restartGame() {
-        // ゲームの初期化・再開始処理
+        model.resetGame();
     }
 
     // 設定画面に戻る
