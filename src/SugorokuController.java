@@ -15,7 +15,6 @@ public class SugorokuController implements ActionListener, Observer {
     }
 
     // ボタン操作時の処理
-    // 適当に用意した
     @Override
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand();
