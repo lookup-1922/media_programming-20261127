@@ -10,16 +10,8 @@ public class SugorokuController implements ActionListener, Observer {
     public SugorokuController(SugorokuView view) {
         this.view = view;
 
-        int playerCount = view.getPlayerCount();
-        int maxTurns = view.getTurns();
-        String[] playerNames = view.getPlayerNames();
-        
-        this.model = new SugorokuModel(playerCount, maxTurns, playerNames);
-        
         // Viewからの操作を受け取る
         this.view.setController(this);
-        // Modelの状態変化を監視する
-        this.model.addObserver(this);
     }
 
     // ボタン操作時の処理
@@ -51,7 +43,19 @@ public class SugorokuController implements ActionListener, Observer {
 
     // ゲームを開始する
     private void createGame() {
+        // modelの初期化
+        int playerCount = view.getPlayerCount();
+        int maxTurns = view.getTurns();
+        String[] playerNames = view.getPlayerNames();
+        
+        this.model = new SugorokuModel(playerCount, maxTurns, playerNames);
+
+        // Modelの状態変化を監視する
+        this.model.addObserver(this);
+
         model.startGame();
+        view.showGame();
+        view.display(model.getState());
     }
 
     // サイコロを振る
@@ -62,11 +66,14 @@ public class SugorokuController implements ActionListener, Observer {
     // ゲームを再開する
     private void restartGame() {
         model.resetGame();
+        view.display(model.getState());
     }
 
     // 設定画面に戻る
     private void returnToSetup() {
         // セットアップ画面への切り替え処理
+        model.resetGame();
+        view.showSetup();
     }
 
     // ソフトを終了する
